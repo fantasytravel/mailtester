@@ -3,12 +3,13 @@
 namespace Fantasytravel\Mailtester;
 
 use Orchestra\Testbench\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class MailCatcherTest extends TestCase
 {
     use InteractsWithMailCatcher;
 
-    /** @test */
+    #[Test]
     public function EmailFoundInInbox()
     {
         $this->buildMailMessage(['body' => 'testmeup!'])->sendMail();
@@ -16,7 +17,7 @@ class MailCatcherTest extends TestCase
         $this->assertEmailIsSent('Email was send');
     }
 
-    /** @test */
+    #[Test]
     public function CleanMessagesClearsTheInbox()
     {
         $this->buildMailMessage(['body' => 'testmeup!'])->sendMail();
@@ -25,7 +26,7 @@ class MailCatcherTest extends TestCase
         $this->assertEmpty($this->getEmailMessages());
     }
 
-    /** @test */
+    #[Test]
     public function getAllMessagesFromInbox()
     {
         $this->cleanEmailMessages();
@@ -36,7 +37,7 @@ class MailCatcherTest extends TestCase
         $this->assertCount(3, $this->getEmailMessages());
     }
 
-    /** @test */
+    #[Test]
     public function canGrabOnlyLastEmailFromInbox()
     {
         $this->cleanEmailMessages();
@@ -46,7 +47,7 @@ class MailCatcherTest extends TestCase
         $this->assertEquals('Test 2', $this->getEmailLastMessage()->subject);
     }
 
-    /** @test */
+    #[Test]
     public function canGrabOnlyFirstEmailFromInbox()
     {
         $this->cleanEmailMessages();
@@ -56,7 +57,7 @@ class MailCatcherTest extends TestCase
         $this->assertEquals('Test 1', $this->getEmailFirstMessage()->subject);
     }
 
-    /** @test */
+    #[Test]
     public function canGrabCertainNthEmailFromInbox()
     {
         $this->cleanEmailMessages();
@@ -68,7 +69,7 @@ class MailCatcherTest extends TestCase
     }
 
 
-    /** @test */
+    #[Test]
     public function firstEmailSubjectContainsString()
     {
         $this->cleanEmailMessages();
@@ -78,7 +79,7 @@ class MailCatcherTest extends TestCase
         $this::assertEmailFirstSubjectContains('target');
     }
 
-    /** @test */
+    #[Test]
     public function lastEmailSubjectContainsString()
     {
         $this->cleanEmailMessages();
@@ -88,7 +89,7 @@ class MailCatcherTest extends TestCase
         $this->assertEmailLastSubjectContains('target');
     }
 
-    /** @test */
+    #[Test]
     public function nthEmailSubjectContainsString()
     {
         $this->cleanEmailMessages();
@@ -99,7 +100,7 @@ class MailCatcherTest extends TestCase
         $this->assertEmailNthSubjectContains('target', 2);
     }
 
-    /** @test */
+    #[Test]
     public function EmailSubjectIsEqualWithString()
     {
         $this->cleanEmailMessages();
@@ -112,7 +113,7 @@ class MailCatcherTest extends TestCase
         $this->assertEmailLastSubjectEquals('Test 3');
     }
 
-    /** @test */
+    #[Test]
     public function EmailHtmlBodyContainsString()
     {
         $this->cleanEmailMessages();
@@ -125,7 +126,7 @@ class MailCatcherTest extends TestCase
         $this->assertEmailLastHtmlContains('test3 body');
     }
 
-    /** @test */
+    #[Test]
     public function EmailTextBodyContainsString()
     {
         $this->cleanEmailMessages();
@@ -150,7 +151,7 @@ class MailCatcherTest extends TestCase
         $this->assertEmailLastTextContains('test3 textbody');
     }
 
-    /** @test */
+    #[Test]
     public function emailSenderIsEqualToString()
     {
         $this->cleanEmailMessages();
@@ -163,7 +164,7 @@ class MailCatcherTest extends TestCase
         $this->assertEmailLastSenderEquals('test3@test.gr');
     }
 
-    /** @test */
+    #[Test]
     public function emailRecipientContainsString()
     {
         $this->cleanEmailMessages();
@@ -176,7 +177,7 @@ class MailCatcherTest extends TestCase
         $this->assertEmailLastRecipientsContain('test3@test.gr');
     }
 
-    /** @test */
+    #[Test]
     public function emailCcContainsEmail()
     {
         $this->cleanEmailMessages();
@@ -189,7 +190,7 @@ class MailCatcherTest extends TestCase
         $this->assertEmailLastCcContain('test3@test.gr');
     }
 
-    /** @test */
+    #[Test]
     public function emailBccContainsEmail()
     {
         $this->cleanEmailMessages();

@@ -19,8 +19,13 @@ This package assumes that you've already installed Mailcatcher. You can check th
 $ composer require drakakisgeo/mailtester
 ```
 
-### Laravel 5.*
-After updating composer, add the ServiceProvider to the providers array in config/app.php
+### Requirements
+
+* PHP 8.2 - 8.5
+* Laravel 11, 12 or 13 (Laravel 13 needs PHP 8.3+)
+
+### Service provider
+After updating composer, add the ServiceProvider to the providers array in config/app.php (bootstrap/providers.php on Laravel 11+)
 ``` php
 Drakakisgeo\Mailtester\MailtesterServiceProvider::class,
 ```
